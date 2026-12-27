@@ -119,6 +119,7 @@ const faqSchema = {
     <div class="gallery-grid">
       <div class="gallery-item gallery-item-large">
         <Image src={ceremonyImg} alt="Outdoor wedding ceremony under string lights and a floral arch at Rancho Las Lomas in Silverado, CA" loading="lazy" width={1600} widths={[600, 900, 1200, 1600]} sizes="(max-width: 900px) 100vw, 66vw" />
+        <span class="gallery-venue">Rancho Las Lomas · Silverado, CA</span>
         <div class="gallery-overlay">
           <a href="#contact" class="btn btn-outline">Plan Your Wedding</a>
         </div>
@@ -152,7 +153,6 @@ const faqSchema = {
       </div>
     </div>
     <p class="gallery-follow">
-      <span class="gallery-venue">Featured wedding: Rancho Las Lomas, Silverado, CA</span>
       See our latest events on Instagram
       <a href="https://www.instagram.com/sprigandivy" target="_blank" rel="noopener">@sprigandivy</a>
     </p>
@@ -1002,11 +1002,17 @@ const faqSchema = {
   }
 
   .gallery-venue {
-    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    padding: 2.5rem 1.2rem 0.8rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.65), transparent);
     font-family: var(--font-serif);
-    font-size: 1.25rem;
-    color: var(--charcoal);
-    margin-bottom: 0.3rem;
+    font-size: 1.2rem;
+    color: var(--white);
+    pointer-events: none;
   }
 
   .gallery-follow a {
