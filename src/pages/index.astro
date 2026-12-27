@@ -118,16 +118,16 @@ const faqSchema = {
   <section id="portfolio" class="gallery-strip" aria-label="Portfolio gallery">
     <div class="gallery-grid">
       <div class="gallery-item gallery-item-large">
-        <Image src={ceremonyImg} alt="Outdoor wedding ceremony under string lights and a floral arch in a Spanish-style courtyard" loading="lazy" width={1600} widths={[600, 900, 1200, 1600]} sizes="(max-width: 900px) 100vw, 66vw" />
+        <Image src={ceremonyImg} alt="Outdoor wedding ceremony under string lights and a floral arch at Rancho Las Lomas in Silverado, CA" loading="lazy" width={1600} widths={[600, 900, 1200, 1600]} sizes="(max-width: 900px) 100vw, 66vw" />
         <div class="gallery-overlay">
           <a href="#contact" class="btn btn-outline">Plan Your Wedding</a>
         </div>
       </div>
       <div class="gallery-item gallery-item-tall">
-        <Image src={kissImg} alt="Groom dipping the bride for a kiss in the aisle as guests applaud" loading="lazy" width={900} widths={[450, 600, 900]} sizes="(max-width: 900px) 50vw, 33vw" />
+        <Image src={kissImg} alt="Groom dipping the bride for a kiss in the aisle at Rancho Las Lomas as guests applaud" loading="lazy" width={900} widths={[450, 600, 900]} sizes="(max-width: 900px) 50vw, 33vw" />
       </div>
       <div class="gallery-item gallery-item-tall">
-        <Image src={bridesmaidsImg} alt="Bride in a long lace train approaching her bridesmaids for a first look" loading="lazy" width={900} widths={[450, 600, 900]} sizes="(max-width: 900px) 50vw, 33vw" />
+        <Image src={bridesmaidsImg} alt="Bride in a long lace train approaching her bridesmaids for a first look at Rancho Las Lomas" loading="lazy" width={900} widths={[450, 600, 900]} sizes="(max-width: 900px) 50vw, 33vw" />
       </div>
       <div class="gallery-item gallery-item-large">
         <Image src={marriedImg} alt="Newlyweds raising their hands in celebration in front of cheering guests" loading="lazy" width={1600} widths={[600, 900, 1200, 1600]} sizes="(max-width: 900px) 100vw, 66vw" />
@@ -152,6 +152,7 @@ const faqSchema = {
       </div>
     </div>
     <p class="gallery-follow">
+      <span class="gallery-venue">Featured wedding: Rancho Las Lomas, Silverado, CA</span>
       See our latest events on Instagram
       <a href="https://www.instagram.com/sprigandivy" target="_blank" rel="noopener">@sprigandivy</a>
     </p>
@@ -998,6 +999,14 @@ const faqSchema = {
     padding: 1.6rem 2rem;
     font-size: 0.9rem;
     color: var(--gray);
+  }
+
+  .gallery-venue {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--charcoal);
+    margin-bottom: 0.3rem;
   }
 
   .gallery-follow a {

@@ -22,7 +22,7 @@ export const faqs = [
   },
   {
     q: 'What areas do you serve?',
-    a: "We're based in Orange County, CA and also work in surrounding areas. Our clients have celebrated in Irvine, Lake Forest, Chino Hills and San Diego.",
+    a: "We're based in Orange County, CA and also work in surrounding areas. We recently coordinated a wedding at Rancho Las Lomas in Silverado, and our clients have also celebrated in Irvine, Lake Forest, Chino Hills and San Diego.",
   },
   {
     q: "Do you offer custom packages if the three wedding options don't apply to me?",
