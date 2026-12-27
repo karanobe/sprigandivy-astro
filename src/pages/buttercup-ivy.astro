@@ -1,5 +1,6 @@
 ---
 import ServiceLayout from '../layouts/ServiceLayout.astro';
+import { reviews } from '../data/reviews';
 import image from '../assets/images/services/buttercup-ivy.jpg';
 
 const items = [
@@ -28,12 +29,6 @@ const related = [
   { name: "Mona Lisa Ivy", type: "Full Wedding Planning", href: "/mona-lisa-ivy/" },
   { name: "Event Planning & Design", type: "Birthdays, showers & more", href: "/event-planning/" },
 ];
-
-const quote = {
-  text: "They walked me through every step. My favorite part was the wedding budget they helped me and my fiancé create and also cute DIY ideas that would help save more money. I would definitely recommend them.",
-  name: "Kimberly S.",
-  detail: "Lake Forest, 2021 — Wedding Planning",
-};
 ---
 
 <ServiceLayout
@@ -45,7 +40,7 @@ const quote = {
   image={image}
   imageAlt="Wedding table number cards beside a tiered cake"
   items={items}
-  quote={quote}
+  quote={reviews.milli}
   related={related}
 >
   This plan is designed for couples needing professional guidance in the essential aspects of wedding planning. <strong>Includes everything listed in Sprig of Holly.</strong>

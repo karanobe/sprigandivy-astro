@@ -1,6 +1,7 @@
 ---
 import ServiceLayout from '../layouts/ServiceLayout.astro';
-import image from '../assets/images/services/sprig-of-holly.jpg';
+import { reviews } from '../data/reviews';
+import image from '../assets/images/portfolio/courtyard-wedding/ceremony.jpg';
 
 const items = [
   "(3) face to face meetings (1 must be at venue)",
@@ -24,12 +25,6 @@ const related = [
   { name: "Mona Lisa Ivy", type: "Full Wedding Planning", href: "/mona-lisa-ivy/" },
   { name: "Event Planning & Design", type: "Birthdays, showers & more", href: "/event-planning/" },
 ];
-
-const quote = {
-  text: "AMAZING! I had a smaller wedding and other coordinators were charging in the thousands and it just seemed totally ridiculous. I came across Sprig & Ivy and literally felt like these girls were my BFF!",
-  name: "Amber S.",
-  detail: "San Diego, 2021 — Wedding Coordination",
-};
 ---
 
 <ServiceLayout
@@ -39,9 +34,9 @@ const quote = {
   name="Sprig of Holly"
   type="Day-of Wedding Coordination in Orange County"
   image={image}
-  imageAlt="Rows of white chairs set up for an outdoor wedding ceremony"
+  imageAlt="Outdoor wedding ceremony coordinated by Sprig & Ivy"
   items={items}
-  quote={quote}
+  quote={reviews.kristin}
   related={related}
 >
   Day of coordination is ideal for couples who have done the leg work in planning their big day, but would like assistance in execution on the day of their wedding.

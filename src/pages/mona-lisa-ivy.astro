@@ -1,5 +1,6 @@
 ---
 import ServiceLayout from '../layouts/ServiceLayout.astro';
+import { reviews } from '../data/reviews';
 import image from '../assets/images/services/mona-lisa-ivy.jpg';
 
 const items = [
@@ -45,6 +46,7 @@ const related = [
   image={image}
   imageAlt="Bridal party holding greenery bouquets"
   items={items}
+  quote={reviews.denise}
   related={related}
 >
   This plan is designed for couples looking for personalized assistance from beginning to end for all aspects of their wedding. <strong>Includes everything listed in Buttercup Ivy and Sprig of Holly.</strong>
