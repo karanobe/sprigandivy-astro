@@ -1,9 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { Image } from 'astro:assets';
+import { faqs } from '../data/faqs';
 
 import heroImg        from '../assets/images/portfolio/styled-shoot/4.JPG';
 import aboutImg       from '../assets/images/about-us.jpg';
+import gallery1Img    from '../assets/images/portfolio/Lauren-Nick/11.JPG';
 import gallery2Img    from '../assets/images/portfolio/Lauren-Nick/16.JPG';
 import gallery3Img    from '../assets/images/portfolio/Cecilia-80th/5.JPG';
 import gallery4Img    from '../assets/images/portfolio/Dana-Shane/1.JPG';
@@ -15,15 +17,25 @@ import avatar08       from '../assets/images/08.jpg';
 import cheersIcon     from '../assets/images/services/cheers.png';
 import cakeIcon       from '../assets/images/services/cake.png';
 import ringsIcon      from '../assets/images/services/rings.png';
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  '@id': 'https://sprigandivy.com/#faq',
+  mainEntity: faqs.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
 ---
 
-<Layout>
+<Layout schema={[faqSchema]}>
   <!-- ===================== HERO ===================== -->
   <section id="hero" class="hero">
     <div class="hero-bg">
       <Image
         src={heroImg}
-        alt="Elegant wedding event by Sprig & Ivy"
+        alt="Bride beside a gold circle arch with pampas grass and roses"
         class="hero-img"
         loading="eager"
         fetchpriority="high"
@@ -37,7 +49,8 @@ import ringsIcon      from '../assets/images/services/rings.png';
       <span class="gold-line"></span>
       <h1>Every Detail,<br />Beautifully Executed</h1>
       <p>From intimate gatherings to grand celebrations — we plan, design, and coordinate events that feel effortlessly you.</p>
-      <a href="#contact" class="btn btn-outline">Start Planning</a>
+      <a href="#contact" class="btn btn-outline">Check Your Date</a>
+      <span class="hero-note">Now booking 2027 weddings &amp; events</span>
     </div>
     <a href="#about" class="hero-scroll" aria-label="Scroll down">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
@@ -100,6 +113,34 @@ import ringsIcon      from '../assets/images/services/rings.png';
     </div>
   </section>
 
+  <!-- ===================== PORTFOLIO ===================== -->
+  <section id="portfolio" class="gallery-strip" aria-label="Portfolio gallery">
+    <div class="gallery-grid">
+      <div class="gallery-item gallery-item-tall">
+        <Image src={gallery1Img} alt="Round reception table with olive napkins, wood chargers and a rust runner" loading="lazy" width={1200} widths={[600, 900, 1200]} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" />
+        <div class="gallery-overlay">
+          <a href="#contact" class="btn btn-outline">Book This Look</a>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <Image src={gallery2Img} alt="Brick fireplace with a greenery garland and custom name sign at a wedding" loading="lazy" width={900} widths={[600, 900]} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" />
+      </div>
+      <div class="gallery-item">
+        <Image src={gallery3Img} alt="Autumn floral centerpiece on a farm table at an 80th birthday party" loading="lazy" width={900} widths={[600, 900]} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" />
+      </div>
+      <div class="gallery-item gallery-item-wide">
+        <Image src={gallery4Img} alt="Bride, groom and wedding party walking together by the ocean" loading="lazy" width={1200} widths={[600, 900, 1200]} sizes="(max-width: 900px) 100vw, 66vw" />
+        <div class="gallery-overlay">
+          <a href="#contact" class="btn btn-outline">Plan Your Event</a>
+        </div>
+      </div>
+    </div>
+    <p class="gallery-follow">
+      See our latest events on Instagram
+      <a href="https://www.instagram.com/sprigandivy" target="_blank" rel="noopener">@sprigandivy</a>
+    </p>
+  </section>
+
   <!-- ===================== SERVICES ===================== -->
   <section id="services" class="section services">
     <div class="services-bg-stripe"></div>
@@ -122,7 +163,7 @@ import ringsIcon      from '../assets/images/services/rings.png';
             <p class="package-type">Day of Coordination</p>
           </div>
           <p class="package-desc">Day of coordination is ideal for couples who have done the leg work in planning their big day, but would like assistance in execution on the day of their wedding.</p>
-          <a href="/sprig-of-holly" class="btn btn-outline-gold package-cta">Details</a>
+          <a href="/sprig-of-holly/" class="btn btn-outline-gold package-cta">What's Included</a>
         </div>
 
         <!-- Buttercup Ivy -->
@@ -134,7 +175,7 @@ import ringsIcon      from '../assets/images/services/rings.png';
             <p class="package-type">Partial Wedding Planning</p>
           </div>
           <p class="package-desc">This plan is designed for couples needing professional guidance in the essential aspects of wedding planning.<br /><strong>Includes everything listed in Sprig of Holly.</strong></p>
-          <a href="/buttercup-ivy" class="btn btn-gold package-cta">Details</a>
+          <a href="/buttercup-ivy/" class="btn btn-gold package-cta">What's Included</a>
         </div>
 
         <!-- Mona Lisa Ivy -->
@@ -145,7 +186,7 @@ import ringsIcon      from '../assets/images/services/rings.png';
             <p class="package-type">Full Wedding Planning</p>
           </div>
           <p class="package-desc">This plan is designed for couples looking for personalized assistance from beginning to end for all aspects of their wedding.<br /><strong>Includes everything listed in Buttercup Ivy and Sprig of Holly.</strong></p>
-          <a href="/mona-lisa-ivy" class="btn btn-outline-gold package-cta">Details</a>
+          <a href="/mona-lisa-ivy/" class="btn btn-outline-gold package-cta">What's Included</a>
         </div>
 
       </div>
@@ -157,7 +198,7 @@ import ringsIcon      from '../assets/images/services/rings.png';
           <h3>Event Planning &amp; Design</h3>
           <p>Birthdays, anniversaries, baby showers, brunch with the ladies? We do it ALL! No event is too big or too small — reach out and let's create something beautiful together.</p>
         </div>
-        <a href="#contact" class="btn btn-gold">Get in Touch</a>
+        <a href="/event-planning/" class="btn btn-gold">Explore Events</a>
       </div>
 
     </div>
@@ -175,48 +216,14 @@ import ringsIcon      from '../assets/images/services/rings.png';
           <a href="#contact" class="btn btn-outline-gold" style="margin-top:1.5rem">Ask Us Anything</a>
         </div>
         <div class="faq-list">
-          <details class="faq-item">
-            <summary>What will working with a wedding planner entail?</summary>
-            <div class="faq-answer">
-              <p>Depending upon which package you choose, your wedding planner is there to organize and make sense of all the moving parts when planning a wedding. They will assist you with creating a budget, selecting vendors, creating a timeline for the day, and the overall seamless execution of your big day!</p>
-            </div>
-          </details>
-          <details class="faq-item">
-            <summary>Why do I need a day-of coordinator?</summary>
-            <div class="faq-answer">
-              <p>Weddings are expensive, but the one vendor that is crucial to making your big day a worry-free success is your coordinator! The day-of coordinator plays the integral role of managing your vendors, following a timeline for the day, and executing all the fine details to make your vision come alive.</p>
-            </div>
-          </details>
-          <details class="faq-item">
-            <summary>Do you offer custom packages if the three wedding options don't apply to me?</summary>
-            <div class="faq-answer">
-              <p>Absolutely! The three packages we offer may not suit your needs, or you may have specific events that span a few days. Whatever the case may be, we are more than happy to customize a package that suits your specific event needs.</p>
-            </div>
-          </details>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== GALLERY ===================== -->
-  <section class="gallery-strip" aria-label="Portfolio gallery">
-    <div class="gallery-grid">
-      <div class="gallery-item gallery-item-tall">
-        <Image src={heroImg} alt="Styled shoot by Sprig & Ivy" loading="lazy" widths={[600, 900]} sizes="33vw" />
-        <div class="gallery-overlay">
-          <a href="#contact" class="btn btn-outline">Book This Look</a>
-        </div>
-      </div>
-      <div class="gallery-item">
-        <Image src={gallery2Img} alt="Wedding by Sprig & Ivy" loading="lazy" widths={[600, 900]} sizes="33vw" />
-      </div>
-      <div class="gallery-item">
-        <Image src={gallery3Img} alt="80th birthday event by Sprig & Ivy" loading="lazy" widths={[600, 900]} sizes="33vw" />
-      </div>
-      <div class="gallery-item gallery-item-wide">
-        <Image src={gallery4Img} alt="Wedding reception by Sprig & Ivy" loading="lazy" widths={[900, 1200]} sizes="66vw" />
-        <div class="gallery-overlay">
-          <a href="#contact" class="btn btn-outline">Plan Your Event</a>
+          {faqs.map(({ q, a }) => (
+            <details class="faq-item">
+              <summary>{q}</summary>
+              <div class="faq-answer">
+                <p>{a}</p>
+              </div>
+            </details>
+          ))}
         </div>
       </div>
     </div>
@@ -235,17 +242,6 @@ import ringsIcon      from '../assets/images/services/rings.png';
         <h2 style="color:white">What Our Clients Say</h2>
       </div>
       <div class="testimonials-grid">
-        <div class="testimonial-card">
-          <div class="testimonial-avatar">
-            <Image src={avatar05} alt="Randy M." loading="lazy" width={120} height={120} />
-          </div>
-          <div class="testimonial-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p>"They went above and beyond in working with my schedule. We did an old Hollywood theme and had my entire house and yard setup for her arrival. My wife had a good time. Thank you."</p>
-          <div class="testimonial-author">
-            <strong>Randy M.</strong>
-            <span>Irvine, 2020 — 50th Birthday Party</span>
-          </div>
-        </div>
         <div class="testimonial-card">
           <div class="testimonial-avatar">
             <Image src={avatar06} alt="Kimberly S." loading="lazy" width={120} height={120} />
@@ -279,6 +275,17 @@ import ringsIcon      from '../assets/images/services/rings.png';
             <span>Chino Hills, 2021 — Event Coordination</span>
           </div>
         </div>
+        <div class="testimonial-card">
+          <div class="testimonial-avatar">
+            <Image src={avatar05} alt="Randy M." loading="lazy" width={120} height={120} />
+          </div>
+          <div class="testimonial-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"They went above and beyond in working with my schedule. We did an old Hollywood theme and had my entire house and yard setup for her arrival. My wife had a good time. Thank you."</p>
+          <div class="testimonial-author">
+            <strong>Randy M.</strong>
+            <span>Irvine, 2020 — 50th Birthday Party</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -288,10 +295,10 @@ import ringsIcon      from '../assets/images/services/rings.png';
     <div class="container">
       <div class="cta-band-inner">
         <div>
-          <span class="eyebrow">Ready to Begin?</span>
+          <span class="eyebrow">Now Booking 2027</span>
           <h2>Let's Make Your Event Unforgettable</h2>
         </div>
-        <a href="#contact" class="btn btn-gold">Start Planning</a>
+        <a href="#contact" class="btn btn-gold">Check Your Date</a>
       </div>
     </div>
   </section>
@@ -335,7 +342,7 @@ import ringsIcon      from '../assets/images/services/rings.png';
             </div>
           </div>
           <div class="contact-social">
-            <a href="https://www.instagram.com/sprigandivy" target="_blank" rel="noopener">@sprigandivy</a>
+            <a href="https://www.instagram.com/sprigandivy" target="_blank" rel="noopener">Prefer Instagram? Message us @sprigandivy</a>
           </div>
         </div>
 
@@ -354,14 +361,15 @@ import ringsIcon      from '../assets/images/services/rings.png';
             <!--
               Decoy fields. They are positioned off-screen rather than
               display:none, because bots skip display:none inputs but happily
-              fill these. Nothing here is ever sent: any value means the
-              submission is dropped.
+              fill these. Names and labels must stay meaningless: anything like
+              "email" or "company" gets filled by browser autofill, which would
+              block real customers.
             -->
             <div class="decoy-fields" aria-hidden="true">
-              <label for="company_website">Company website</label>
-              <input class="decoy-field" type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off" />
-              <label for="confirm_email">Confirm email address</label>
-              <input class="decoy-field" type="text" id="confirm_email" name="confirm_email" tabindex="-1" autocomplete="off" />
+              <label for="sx_ref_a">Leave this empty</label>
+              <input class="decoy-field" type="text" id="sx_ref_a" name="sx_ref_a" tabindex="-1" autocomplete="off" />
+              <label for="sx_ref_b">Leave this empty too</label>
+              <input class="decoy-field" type="text" id="sx_ref_b" name="sx_ref_b" tabindex="-1" autocomplete="off" />
             </div>
 
             <div class="form-row">
@@ -399,7 +407,8 @@ import ringsIcon      from '../assets/images/services/rings.png';
               </div>
               <div class="form-group">
                 <label for="event_date">Date of Event</label>
-                <input type="date" id="event_date" name="event_date" />
+                <input type="date" id="event_date" name="event_date" aria-describedby="event_date_hint" />
+                <span class="field-hint" id="event_date_hint">Not set yet? A best guess is fine.</span>
               </div>
             </div>
             <div class="form-row">
@@ -415,6 +424,24 @@ import ringsIcon      from '../assets/images/services/rings.png';
             <div class="form-group">
               <label for="message">Tell Us About Your Event</label>
               <textarea id="message" name="message" rows="5" placeholder="Share your vision, inspiration, budget range, or anything else you'd like us to know..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="heard_from">How Did You Hear About Us?</label>
+              <select id="heard_from" name="heard_from">
+                <option value="" selected>Select one (optional)</option>
+                <option>Friend or family</option>
+                <option>Instagram</option>
+                <option>Google search</option>
+                <option>Venue or vendor</option>
+                <option>Attended an event</option>
+                <option>Past client</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div id="form-blocked" class="form-blocked" role="alert" hidden>
+              Your message hasn't been sent yet. Please wait a few seconds and try again, or reach us at
+              <a href="mailto:contact@sprigandivy.com">contact@sprigandivy.com</a> or
+              <a href="tel:+17144559150">714.455.9150</a>.
             </div>
             <button type="submit" class="btn btn-gold form-submit">Send My Inquiry</button>
           </form>
@@ -530,11 +557,10 @@ import ringsIcon      from '../assets/images/services/rings.png';
       if (!sawHumanInput) return true;
       if ((Date.now() - loadedAt) / 1000 < MIN_FILL_SECONDS) return true;
 
-      // Link-stuffed SEO spam. One link in the message is fine — couples share
-      // a Pinterest board or a venue page — but links in a name or a venue
-      // field never come from a real inquiry.
-      if (countLinks(value('message')) > 1) return true;
-      if (countLinks(value('first_name') + ' ' + value('last_name') + ' ' + value('location')) > 0) return true;
+      // Link-stuffed SEO spam. A few links are fine: couples share Pinterest
+      // boards, venue pages and vendor sites. A link in a name never is.
+      if (countLinks(value('message')) > 4) return true;
+      if (countLinks(value('first_name') + ' ' + value('last_name')) > 0) return true;
 
       return false;
     }
@@ -544,13 +570,14 @@ import ringsIcon      from '../assets/images/services/rings.png';
 
       if (!validate()) return;
 
-      // Silently accept and drop. Showing a bot the same success screen a
-      // person sees keeps it from retrying with variations until one lands.
+      // Never show the success screen for something that wasn't sent: if a real
+      // person trips the filter they need to know, and how else to reach us.
+      var blocked = document.getElementById('form-blocked');
       if (looksAutomated()) {
-        form.hidden = true;
-        thankYou.hidden = false;
+        blocked.hidden = false;
         return;
       }
+      blocked.hidden = true;
 
       var submitBtn = form.querySelector('.form-submit');
       var originalText = submitBtn ? submitBtn.textContent : 'Send My Inquiry';
@@ -656,6 +683,17 @@ import ringsIcon      from '../assets/images/services/rings.png';
     margin-bottom: 2.5rem;
     font-weight: 300;
     letter-spacing: 0.05em;
+  }
+
+  .hero .eyebrow { color: var(--gold-light); }
+
+  .hero-note {
+    display: block;
+    margin-top: 1.2rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.9);
   }
 
   .hero-scroll {
@@ -791,7 +829,7 @@ import ringsIcon      from '../assets/images/services/rings.png';
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
-    align-items: start;
+    align-items: stretch;
     margin-bottom: 3rem;
   }
 
@@ -971,6 +1009,19 @@ import ringsIcon      from '../assets/images/services/rings.png';
 
   /* ===== GALLERY ===== */
   .gallery-strip { background: var(--white); }
+
+  .gallery-follow {
+    text-align: center;
+    padding: 1.6rem 2rem;
+    font-size: 0.9rem;
+    color: var(--gray);
+  }
+
+  .gallery-follow a {
+    color: var(--gold-dark);
+    font-weight: 500;
+    white-space: nowrap;
+  }
 
   .gallery-grid {
     display: grid;
@@ -1296,6 +1347,23 @@ import ringsIcon      from '../assets/images/services/rings.png';
     margin-top: 0.4rem;
   }
 
+  .field-hint {
+    font-size: 0.78rem;
+    color: var(--gray);
+    margin-top: 0.4rem;
+  }
+
+  .form-blocked {
+    font-size: 0.88rem;
+    font-weight: 400;
+    background: var(--cream);
+    border-left: 2px solid var(--gold);
+    padding: 1rem 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .form-blocked a { text-decoration: underline; }
+
   .form-noscript {
     font-size: 0.85rem;
     font-weight: 300;
@@ -1366,6 +1434,11 @@ import ringsIcon      from '../assets/images/services/rings.png';
     .contact-form-wrap {
       padding: 2rem 1.5rem;
     }
+
+    /* Below 16px, iPhones zoom the page when a field is tapped. */
+    .form-group input,
+    .form-group select,
+    .form-group textarea { font-size: 16px; }
   }
 
   @media (max-width: 600px) {

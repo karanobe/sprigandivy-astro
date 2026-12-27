@@ -5,15 +5,23 @@ export interface Props {
   canonical?: string;
   ogImage?: string;
   solidNav?: boolean;
+  noindex?: boolean;
+  /** Extra schema.org nodes for this page. */
+  schema?: Record<string, unknown>[];
 }
 
 const {
-  title = 'Sprig & Ivy | Wedding & Event Planner in Orange County, CA',
-  description = 'Sprig & Ivy is a luxury wedding and event planning company based in Orange County, CA. From intimate celebrations to grand weddings, we bring your vision to life with elegance and attention to detail.',
+  title = 'Orange County Wedding Planner & Day-of Coordinator | Sprig & Ivy',
+  description = 'Wedding planning, day-of coordination and event design in Orange County, CA. Packages for every stage of planning, plus birthdays and baby showers. Now booking 2027.',
   canonical = 'https://sprigandivy.com/',
-  ogImage = '/og_image.png',
+  ogImage = '/og-image.jpg',
   solidNav = false,
+  noindex = false,
+  schema: pageSchema = [],
 } = Astro.props;
+
+// Link previews (iMessage, Instagram, WhatsApp) need a full URL here.
+const ogImageUrl = new URL(ogImage, 'https://sprigandivy.com').href;
 
 const schema = {
   "@context": "https://schema.org",
@@ -22,27 +30,26 @@ const schema = {
       "@type": "LocalBusiness",
       "@id": "https://sprigandivy.com/#business",
       "name": "Sprig & Ivy",
-      "description": description,
+      "description": "Wedding planning, day-of coordination and event design in Orange County, CA.",
       "url": "https://sprigandivy.com/",
       "telephone": "+17144559150",
       "email": "contact@sprigandivy.com",
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Orange County",
         "addressRegion": "CA",
         "addressCountry": "US"
       },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 33.8722,
-        "longitude": -117.8703
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "Orange County, CA"
       },
       "sameAs": [
         "https://www.facebook.com/sprigandivy",
         "https://www.instagram.com/sprigandivy"
       ],
       "priceRange": "$$",
-      "image": ogImage,
+      "image": ogImageUrl,
+      "logo": "https://sprigandivy.com/images/logo-dark.png",
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Wedding & Event Planning Services",
@@ -89,36 +96,7 @@ const schema = {
       "name": "Sprig & Ivy",
       "publisher": { "@id": "https://sprigandivy.com/#business" }
     },
-    {
-      "@type": "FAQPage",
-      "@id": "https://sprigandivy.com/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What will working with a wedding planner entail?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Depending upon which package you choose, your wedding planner is there to organize and make sense of all the moving parts when planning a wedding. They will assist you with creating a budget, selecting vendors, creating a timeline for the day, and the overall seamless execution of your big day!"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Why do I need a day-of coordinator?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Weddings are expensive, but the one vendor that is crucial to making your big day a worry-free success is your coordinator! The day-of coordinator plays the integral role of managing your vendors, following a timeline for the day, and executing all the fine details to make your vision come alive."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you offer custom wedding packages if the three wedding options don't apply to me?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Absolutely! The three packages we offer may not suit your needs, or you may have specific events that span a few days. Whatever the case may be, we are more than happy to customize a package that suits your specific event needs."
-          }
-        }
-      ]
-    }
+    ...pageSchema,
   ]
 };
 ---
@@ -132,21 +110,24 @@ const schema = {
 
   <title>{title}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={canonical} />
+  {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content={canonical} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:image" content={ogImage} />
+  <meta property="og:image" content={ogImageUrl} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A wedding party by the ocean, with the Sprig & Ivy logo" />
   <meta property="og:site_name" content="Sprig & Ivy" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
-  <meta name="twitter:image" content={ogImage} />
+  <meta name="twitter:image" content={ogImageUrl} />
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -693,6 +674,7 @@ const schema = {
       </a>
       <ul class="nav-links">
         <li><a href="/#about">About</a></li>
+        <li><a href="/#portfolio">Portfolio</a></li>
         <li><a href="/#services">Services</a></li>
         <li><a href="/#faq">FAQs</a></li>
         <li><a href="/#testimonials">Reviews</a></li>
@@ -717,6 +699,7 @@ const schema = {
       </button>
     </div>
     <a href="/#about">About</a>
+    <a href="/#portfolio">Portfolio</a>
     <a href="/#services">Services</a>
     <a href="/#faq">FAQs</a>
     <a href="/#testimonials">Reviews</a>
@@ -737,7 +720,11 @@ const schema = {
           <h4>Navigate</h4>
           <ul>
             <li><a href="/#about">About</a></li>
-            <li><a href="/#services">Services</a></li>
+            <li><a href="/#portfolio">Portfolio</a></li>
+            <li><a href="/sprig-of-holly/">Day-of Coordination</a></li>
+            <li><a href="/buttercup-ivy/">Partial Wedding Planning</a></li>
+            <li><a href="/mona-lisa-ivy/">Full Wedding Planning</a></li>
+            <li><a href="/event-planning/">Birthdays &amp; Events</a></li>
             <li><a href="/#testimonials">Client Love</a></li>
             <li><a href="/#contact">Contact</a></li>
           </ul>

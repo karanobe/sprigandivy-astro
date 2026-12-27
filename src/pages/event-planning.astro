@@ -1,0 +1,45 @@
+---
+import ServiceLayout from '../layouts/ServiceLayout.astro';
+import image from '../assets/images/portfolio/Cecilia-80th/5.JPG';
+
+const items = [
+  "Theme, décor, colors and overall vision",
+  "Budget creation and breakdown of costs",
+  "Assistance with finding vendors",
+  "Event timeline",
+  "Vendor management",
+  "Seating arrangements",
+  "Set up of décor and personal items",
+  "Coordination on the day, so you can be a guest at your own party",
+  "Breakdown and collection of personal items",
+];
+
+const related = [
+  { name: "Sprig of Holly", type: "Day-of Coordination", href: "/sprig-of-holly/" },
+  { name: "Buttercup Ivy", type: "Partial Wedding Planning", href: "/buttercup-ivy/" },
+  { name: "Mona Lisa Ivy", type: "Full Wedding Planning", href: "/mona-lisa-ivy/" },
+];
+
+const quote = {
+  text: "They went above and beyond in working with my schedule. We did an old Hollywood theme and had my entire house and yard setup for her arrival. My wife had a good time. Thank you.",
+  name: "Randy M.",
+  detail: "Irvine, 2020 — 50th Birthday Party",
+};
+---
+
+<ServiceLayout
+  title="Birthday, Baby Shower & Event Planner in Orange County, CA | Sprig & Ivy"
+  description="Birthday parties, baby showers, anniversaries and retirement parties, planned, designed and coordinated by Sprig & Ivy in Orange County, CA."
+  path="/event-planning/"
+  eyebrow="Beyond Weddings"
+  listHeading="How We Can Help"
+  name="Event Planning & Design"
+  type="Birthday, Baby Shower & Party Planning in Orange County"
+  image={image}
+  imageAlt="Autumn floral centerpiece and place settings at an 80th birthday celebration"
+  items={items}
+  quote={quote}
+  related={related}
+>
+  Birthdays, anniversaries, baby showers, retirement parties, brunch with the ladies? We do it all, at home or at a venue. <strong>No event is too big or too small</strong>, and we'll shape the services around what you need.
+</ServiceLayout>
